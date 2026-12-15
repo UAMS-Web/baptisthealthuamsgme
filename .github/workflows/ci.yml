@@ -13,7 +13,9 @@ name: CI
 # minutes are free and the variable is unset, so the chain runs on every pull request.
 #
 # Mutation is on (UAMS-Web/baptisthealthuamsgme#15). A pull request or push mutates the changed PHP
-# files under `mutate-paths`; a manual run mutates the files the `composer mutate` script names. The
+# files under `mutate-paths`; a scheduled or manual run mutates every tracked PHP file under
+# `mutate-paths`, split across `mutate-shards` jobs. The `composer mutate` script decides a local run
+# and a push of a commit with no parent. The
 # `mutate-paths` entry names each first-party file under `includes` rather than the folder, because the
 # folder also matches third-party `includes/vendors`, which the script leaves out and a change there would
 # be selected on a pull request and fail. A new first-party file under `includes` is added to `mutate-paths`
