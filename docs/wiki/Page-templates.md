@@ -1,7 +1,5 @@
 # Page templates
 
-Written against v1.3.3.
-
 Choose a template for a page in the editor's page settings, under *Template*. The theme adds three, and its `front-page.php` controls the front page. Genesis's own Blog template is removed from the list.
 
 | Template | File | What it does |

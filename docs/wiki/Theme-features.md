@@ -1,7 +1,5 @@
 # Theme features
 
-Written against v1.3.3.
-
 What the theme turns on or changes, beyond its widget areas and templates.
 
 ## Menus

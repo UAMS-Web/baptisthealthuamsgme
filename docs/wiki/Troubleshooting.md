@@ -1,7 +1,5 @@
 # Troubleshooting
 
-Written against v1.3.3.
-
 - [The theme cannot be activated](#the-theme-cannot-be-activated)
 - [The home page sections do not appear](#the-home-page-sections-do-not-appear)
 - [Gallery columns 2 to 4 do not appear](#gallery-columns-2-to-4-do-not-appear)
