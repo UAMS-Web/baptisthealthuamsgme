@@ -1,7 +1,5 @@
 # Widget areas
 
-Written against v1.3.3.
-
 The theme registers these widget areas, in addition to Genesis's own **Primary Sidebar** and **Header Right**. Add widgets to them under *Appearance*, *Widgets*. Genesis's **Secondary Sidebar** is unregistered, together with the three layouts that use it.
 
 | Widget area | ID | Where it appears | Shown when |

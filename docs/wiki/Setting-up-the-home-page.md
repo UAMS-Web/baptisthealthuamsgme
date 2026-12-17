@@ -1,7 +1,5 @@
 # Setting up the home page
 
-Written against v1.3.3.
-
 The front page can show three sections between the header and the content: a welcome area, a gallery row of up to four columns, and a call-to-action bar. Each is a widget area, so the page is built by adding widgets.
 
 ## Steps

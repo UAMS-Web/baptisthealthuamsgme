@@ -2,8 +2,6 @@
 
 # Installation
 
-Written against v1.3.3.
-
 At the end of this page the theme is active on a WordPress site, running on the Genesis Framework.
 
 ## Requirements
