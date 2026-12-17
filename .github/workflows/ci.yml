@@ -2,7 +2,7 @@ name: CI
 
 # Calls the shared job chain in UAMS-Web/uams-ci-workflows and adds the one job a ruleset requires,
 # `CI`. The chain's jobs run the Composer scripts this repository defines (`test:pint`,
-# `test:refactor`, `stan`, `test:unit`). The reference after `uses:` is a release tag, never a
+# `test:refactor`, `stan`, `test:unit`, `test:phpcs`). The reference after `uses:` is a release tag, never a
 # branch, so a change to the shared chain reaches this repository only when the tag moves.
 #
 # `CI` needs the call and fails unless the call reports `success`: a skipped or cancelled call fails
@@ -64,6 +64,7 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      phpcs: true
       floor-lint-command: >-
         find . -name '*.php' -not -path './vendor/*' -not -path './tests/*' -not -path './.claude/*'
         -not -path './.agents/*' -not -path './.cursor/*' -not -path './includes/vendors/*'
