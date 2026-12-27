@@ -66,7 +66,11 @@ function utility_pro_move_license_page_menu_item(): void
     }
 
     // The removed item is [menu title, capability, slug, page title, ...]; WordPress types its fields as mixed.
-    $fields = array_map(static fn (mixed $field): string => is_string($field) ? $field : '', array_pad(array_slice($page, 0, 4), 4, ''));
+    $field = static function (int $index) use ($page): string {
+        $value = $page[$index] ?? null;
 
-    add_submenu_page('genesis', $fields[3], $fields[0], $fields[1], $fields[2], [$updater, 'license_page']);
+        return is_string($value) ? $value : '';
+    };
+
+    add_submenu_page('genesis', $field(3), $field(0), $field(1), $field(2), [$updater, 'license_page']);
 }

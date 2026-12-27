@@ -114,9 +114,10 @@ if (! function_exists('wp_parse_args')) {
 }
 
 if (! function_exists('get_template')) {
+    // The parent theme's directory, as on the site. A stub that named this theme would hide a missing setting that falls back to it.
     function get_template(): string
     {
-        return 'utility-pro';
+        return 'genesis';
     }
 }
 
