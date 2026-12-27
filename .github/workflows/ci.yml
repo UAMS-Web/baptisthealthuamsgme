@@ -12,6 +12,12 @@ name: CI
 # variable to `false` skips the chain and bills no minutes. This repository is public, where
 # minutes are free and the variable is unset, so the chain runs on every pull request.
 #
+# `guard` is on: this repository is public, so the chain fails a run that tracks a file named like a
+# secret or a data export (UAMS-Web/baptisthealthuamsgme#109). Four optional jobs stay off:
+# `encoding-guard`, because the repository has no encoding check to run; `mutation-smoke`, because the
+# mutate job already runs on every pull request; and `vitest` and `vite-build`, because there is no
+# `package.json`, no JavaScript test and no build.
+#
 # Mutation is on (UAMS-Web/baptisthealthuamsgme#15). A pull request or push mutates the changed PHP
 # files under `mutate-paths`; a scheduled or manual run mutates every tracked PHP file under
 # `mutate-paths`, split across `mutate-shards` jobs. The `composer mutate` script decides a local run
@@ -64,6 +70,10 @@ jobs:
       floor-lint-php: '8.2'
       download-archive: true
       download-archive-command: node .claude/skills/download-archive-check/check-download-archive.mjs
+      guard: true
+      # `dev-lint` stays off: `floor-lint`, PHPStan and Pest already parse every first-party PHP file, and the
+      # files it would add are vendored code under `includes/vendors` and the integration tests
+      # (UAMS-Web/baptisthealthuamsgme#109).
       phpcs: true
       floor-lint-command: >-
         find . -name '*.php' -not -path './vendor/*' -not -path './tests/*' -not -path './.claude/*'
