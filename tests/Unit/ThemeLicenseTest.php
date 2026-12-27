@@ -9,14 +9,16 @@
 
 declare(strict_types=1);
 
-use function Brain\Monkey\Functions\expect;
+use Brain\Monkey\Functions;
+
+use function Brain\Monkey\Functions\when;
 
 it('moves the license page from Appearance to the Genesis menu', function (): void {
-    expect('remove_submenu_page')
+    Functions\expect('remove_submenu_page')
         ->once()
         ->with('themes.php', 'utility-pro-license')
         ->andReturn(['Menu title', 'manage_options', 'utility-pro-license', 'Page title']);
-    expect('add_submenu_page')
+    Functions\expect('add_submenu_page')
         ->once()
         ->with('genesis', 'Page title', 'Menu title', 'manage_options', 'utility-pro-license', [$GLOBALS['updater'], 'license_page']);
 
@@ -24,23 +26,32 @@ it('moves the license page from Appearance to the Genesis menu', function (): vo
 });
 
 it('passes on only the first four fields of the removed item, and an empty string for a missing or non-string one', function (): void {
-    expect('remove_submenu_page')->times(3)->andReturn(
+    Functions\expect('remove_submenu_page')->times(3)->andReturn(
         ['Menu title', 'manage_options', 'utility-pro-license', 'Page title', 'extra', 'more'],
         ['Menu title', 'manage_options', 'utility-pro-license'],
         [null, 'manage_options', 'utility-pro-license', 'Page title'],
     );
-    expect('add_submenu_page')->once()->with('genesis', 'Page title', 'Menu title', 'manage_options', 'utility-pro-license', [$GLOBALS['updater'], 'license_page']);
-    expect('add_submenu_page')->once()->with('genesis', '', 'Menu title', 'manage_options', 'utility-pro-license', [$GLOBALS['updater'], 'license_page']);
-    expect('add_submenu_page')->once()->with('genesis', 'Page title', '', 'manage_options', 'utility-pro-license', [$GLOBALS['updater'], 'license_page']);
+    // Recorded and compared strictly: an expectation's with() compares loosely, so a null would pass for an empty string.
+    $added = [];
+    when('add_submenu_page')->alias(function (mixed ...$arguments) use (&$added): void {
+        $added[] = $arguments;
+    });
 
     utility_pro_move_license_page_menu_item();
     utility_pro_move_license_page_menu_item();
     utility_pro_move_license_page_menu_item();
+
+    $callback = [$GLOBALS['updater'], 'license_page'];
+    expect($added)->toBe([
+        ['genesis', 'Page title', 'Menu title', 'manage_options', 'utility-pro-license', $callback],
+        ['genesis', '', 'Menu title', 'manage_options', 'utility-pro-license', $callback],
+        ['genesis', 'Page title', '', 'manage_options', 'utility-pro-license', $callback],
+    ]);
 });
 
 it('moves nothing when the Appearance item is not there', function (): void {
-    expect('remove_submenu_page')->once()->with('themes.php', 'utility-pro-license')->andReturn(false);
-    expect('add_submenu_page')->never();
+    Functions\expect('remove_submenu_page')->once()->with('themes.php', 'utility-pro-license')->andReturn(false);
+    Functions\expect('add_submenu_page')->never();
 
     utility_pro_move_license_page_menu_item();
 });
@@ -50,8 +61,8 @@ it('moves nothing when the updater was not built', function (): void {
     $GLOBALS['updater'] = null;
 
     try {
-        expect('remove_submenu_page')->once()->andReturn(['Menu title', 'manage_options', 'utility-pro-license', 'Page title']);
-        expect('add_submenu_page')->never();
+        Functions\expect('remove_submenu_page')->once()->andReturn(['Menu title', 'manage_options', 'utility-pro-license', 'Page title']);
+        Functions\expect('add_submenu_page')->never();
 
         utility_pro_move_license_page_menu_item();
     } finally {

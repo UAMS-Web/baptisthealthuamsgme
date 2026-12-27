@@ -2,9 +2,6 @@
 
 /**
  * Unit tests for front-page.php, the home page template.
- *
- * Mutation (macOS, working evidence only; a coverage ticket closes on a Linux
- * run): 46 tested, all killed. Every killable mutant is dead.
  */
 
 declare(strict_types=1);
@@ -102,6 +99,18 @@ it('adds all three sections when all three areas are active', function (): void 
 
     utility_pro_homepage_setup();
 });
+
+it('treats a requested page of zero as page one', function (int|string $requested): void {
+    load_front_page();
+    stub_home_sidebars(['utility-home-welcome' => true]);
+    when('get_query_var')->justReturn($requested);
+    expectAdded('genesis_after_header')->once()->with('utility_pro_add_home_welcome');
+
+    utility_pro_homepage_setup();
+})->with([
+    'as text' => ['0'],
+    'as a number' => [0],
+]);
 
 it('skips the sections after page one but still filters the site title', function (): void {
     load_front_page();
