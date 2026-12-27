@@ -60,7 +60,9 @@ jobs:
     uses: UAMS-Web/uams-ci-workflows/.github/workflows/ci.yml@v0.39.6
     if: vars.RUN_REMOTE_CI != 'false'
     with:
-      linux-only: true
+      # The unit tests run on Linux, Windows and macOS; the chain decides which other jobs do
+      # (UAMS-Web/uams-claude-skills#1387).
+      linux-only: false
       mutate: true
       mutate-paths: functions.php front-page.php page_landing.php page_leadership.php page_news.php includes/class-search-form.php includes/enqueue-assets.php includes/footer-nav.php includes/google-fonts.php includes/suggested-plugins.php includes/theme-config.php includes/theme-license.php includes/widget-areas.php
       mutate-ignore: true
